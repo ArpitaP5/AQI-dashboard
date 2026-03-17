@@ -1,0 +1,125 @@
+<div class="d-flex justify-content-center align-items-center aqi-input-form">
+  <div class="container-fluid py-2">
+    <form [formGroup]="aqiForm" (ngSubmit)="onSubmit()">
+      <div class="row">
+        <div class="col-md-6">
+          <div class="form-group my-2">
+            <label for="date">Date</label>
+            <div>
+              <input class="form-control" id="date" formControlName="date" ngbDatepicker #d="ngbDatepicker"
+                (click)="d.toggle()" placeholder="Choose a date" />
+            </div>
+            <div *ngIf="aqiForm.get('date')?.invalid && aqiForm.get('date')?.touched" class="text-danger">
+              Please select a valid date
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="form-group my-2">
+            <label for="time">Time</label>
+            <ngb-timepicker formControlName="time" [spinners]="false" [meridian]="meridian"></ngb-timepicker>
+            <div *ngIf="aqiForm.get('time')?.invalid && aqiForm.get('time')?.touched" class="text-danger">
+              Please select a valid time
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-6">
+          <div class="form-group my-2">
+            <label for="aqi_roll_mean_24h">AQI Day Mean</label>
+            <input id="aqi_roll_mean_24h" formControlName="aqi_roll_mean_24h" class="form-control" type="number" />
+            <div *ngIf="aqiForm.get('aqi_roll_mean_24h')?.invalid && aqiForm.get('aqi_roll_mean_24h')?.touched"
+              class="text-danger">
+              Invalid value for AQI Day Mean
+            </div>
+          </div>
+          <div class="form-group my-2">
+            <label for="aqi_lag_24h">AQI Day Lag</label>
+            <input id="aqi_lag_24h" formControlName="aqi_lag_24h" class="form-control" type="number" />
+            <div *ngIf="aqiForm.get('aqi_lag_24h')?.invalid && aqiForm.get('aqi_lag_24h')?.touched" class="text-danger">
+              Invalid value for AQI Day Lag
+            </div>
+          </div>
+          <div class="form-group my-2">
+            <label for="aqi_lag_168h">AQI Week Lag</label>
+            <input id="aqi_lag_168h" formControlName="aqi_lag_168h" class="form-control" type="number" />
+            <div *ngIf="aqiForm.get('aqi_lag_168h')?.invalid && aqiForm.get('aqi_lag_168h')?.touched"
+              class="text-danger">
+              Invalid value for AQI Week Lag
+            </div>
+          </div>
+          <div class="form-group my-2">
+            <label for="aqi_roll_std_168h">AQI Week STD</label>
+            <input id="aqi_roll_std_168h" formControlName="aqi_roll_std_168h" class="form-control" type="number" />
+            <div *ngIf="aqiForm.get('aqi_roll_std_168h')?.invalid && aqiForm.get('aqi_roll_std_168h')?.touched"
+              class="text-danger">
+              Invalid value for AQI Week STD
+            </div>
+          </div>
+          <div class="form-group my-2">
+            <label for="aqi_lag_8760h">AQI 1 Year Lag</label>
+            <input id="aqi_lag_8760h" formControlName="aqi_lag_8760h" class="form-control" type="number" />
+            <div *ngIf="aqiForm.get('aqi_lag_8760h')?.invalid && aqiForm.get('aqi_lag_8760h')?.touched"
+              class="text-danger">
+              Invalid value for AQI 1 Year Lag
+            </div>
+          </div>
+
+        </div>
+        <div class="col-md-6">
+          <div class="form-group my-2">
+            <label for="location_code">Location</label>
+            <select formControlName="location_code" class="form-control">
+              <option [ngValue]="null">Select location</option>
+              <option *ngFor="let loc of locations" [value]="loc">{{ loc}}</option>
+            </select>
+            <div *ngIf="aqiForm.get('location_code')?.invalid && aqiForm.get('location_code')?.touched"
+              class="text-danger">
+              Please select a location
+            </div>
+          </div>
+          <div class="form-group my-2">
+            <label for="aqi_roll_std_24h">AQI Day STD</label>
+            <input id="aqi_roll_std_24h" formControlName="aqi_roll_std_24h" class="form-control" type="number" />
+            <div *ngIf="aqiForm.get('aqi_roll_std_24h')?.invalid && aqiForm.get('aqi_roll_std_24h')?.touched"
+              class="text-danger">
+              Invalid value for AQI Day STD
+            </div>
+          </div>
+          <div class="form-group my-2">
+            <label for="aqi_roll_mean_168h">AQI Week Mean</label>
+            <input id="aqi_roll_mean_168h" formControlName="aqi_roll_mean_168h" class="form-control" type="number" />
+            <div *ngIf="aqiForm.get('aqi_roll_mean_168h')?.invalid && aqiForm.get('aqi_roll_mean_168h')?.touched"
+              class="text-danger">
+              Invalid value for AQI Week Mean
+            </div>
+          </div>
+
+          <div class="form-group my-2">
+            <label for="aqi_roll_mean_720h">AQI Month Mean</label>
+            <input id="aqi_roll_mean_720h" formControlName="aqi_roll_mean_720h" class="form-control" type="number" />
+            <div *ngIf="aqiForm.get('aqi_roll_mean_720h')?.invalid && aqiForm.get('aqi_roll_mean_720h')?.touched"
+              class="text-danger">
+              Invalid value for AQI Month Mean
+            </div>
+          </div>
+          <div class="form-group my-2">
+            <label for="aqi_lag_17520h">AQI 2 Year Lag</label>
+            <input id="aqi_lag_17520h" formControlName="aqi_lag_17520h" class="form-control" type="number" />
+            <div *ngIf="aqiForm.get('aqi_lag_17520h')?.invalid && aqiForm.get('aqi_lag_17520h')?.touched"
+              class="text-danger">
+              Invalid value for AQI 2 Year Lag
+            </div>
+          </div>
+
+        </div>
+      </div>
+      <div class="row mt-3">
+        <div class="col text-center">
+          <button type="submit" class="btn btn-primary" [disabled]="aqiForm.invalid">Submit</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

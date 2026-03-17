@@ -1,0 +1,121 @@
+<div class="add-city-container">
+  <div class="header">
+    <h2>{{ editingCity ? 'Edit City: ' + editingCity : 'Add New City' }}</h2>
+    <button class="btn-logout" (click)="logout()">Logout</button>
+  </div>
+
+  <!-- Success / Error messages -->
+  <div *ngIf="message" class="alert success">{{ message }}</div>
+  <div *ngIf="error" class="alert error">{{ error }}</div>
+
+  <!-- City Form -->
+  <form [formGroup]="cityForm" (ngSubmit)="onSubmit()" class="city-form">
+    <div class="form-row">
+      <div class="form-group col-md-8">
+        <label for="city_name">City Name</label>
+        <input id="city_name" type="text" formControlName="city_name" [readonly]="!!editingCity" />
+      </div>
+      <div class="form-group col-md-4">
+        <label for="city_code">City Code</label>
+        <input id="city_code" type="text" formControlName="city_code" [readonly]="!!editingCity" />
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="aqi_lag_24h">AQI Lag 24h</label>
+        <input id="aqi_lag_24h" type="number" formControlName="aqi_lag_24h" />
+      </div>
+      <div class="form-group">
+        <label for="aqi_lag_168h">AQI Lag 168h</label>
+        <input id="aqi_lag_168h" type="number" formControlName="aqi_lag_168h" />
+      </div>
+      <div class="form-group">
+        <label for="aqi_lag_8760h">AQI Lag 8760h</label>
+        <input id="aqi_lag_8760h" type="number" formControlName="aqi_lag_8760h" />
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="aqi_lag_17520h">AQI Lag 17520h</label>
+        <input id="aqi_lag_17520h" type="number" formControlName="aqi_lag_17520h" />
+      </div>
+      <div class="form-group">
+        <label for="aqi_roll_mean_24h">Roll Mean 24h</label>
+        <input id="aqi_roll_mean_24h" type="number" formControlName="aqi_roll_mean_24h" />
+      </div>
+      <div class="form-group">
+        <label for="aqi_roll_std_24h">Roll Std 24h</label>
+        <input id="aqi_roll_std_24h" type="number" formControlName="aqi_roll_std_24h" />
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="aqi_roll_mean_168h">Roll Mean 168h</label>
+        <input id="aqi_roll_mean_168h" type="number" formControlName="aqi_roll_mean_168h" />
+      </div>
+      <div class="form-group">
+        <label for="aqi_roll_std_168h">Roll Std 168h</label>
+        <input id="aqi_roll_std_168h" type="number" formControlName="aqi_roll_std_168h" />
+      </div>
+      <div class="form-group">
+        <label for="aqi_roll_mean_720h">Roll Mean 720h</label>
+        <input id="aqi_roll_mean_720h" type="number" formControlName="aqi_roll_mean_720h" />
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" [disabled]="cityForm.invalid || loading">
+        {{ editingCity ? 'Update City' : 'Add City' }}
+      </button>
+      <button *ngIf="editingCity" type="button" class="btn-cancel" (click)="cancelEdit()">Cancel</button>
+    </div>
+  </form>
+
+  <!-- Existing Cities Table -->
+  <h3>Existing Cities</h3>
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>City</th>
+          <th>Lag 24h</th>
+          <th>Lag 168h</th>
+          <th>Lag 8760h</th>
+          <th>Lag 17520h</th>
+          <th>Mean 24h</th>
+          <th>Std 24h</th>
+          <th>Mean 168h</th>
+          <th>Std 168h</th>
+          <th>Mean 720h</th>
+          <th>Code</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let city of cities">
+          <td>{{ city.city_name }}</td>
+          <td>{{ city.aqi_lag_24h }}</td>
+          <td>{{ city.aqi_lag_168h }}</td>
+          <td>{{ city.aqi_lag_8760h }}</td>
+          <td>{{ city.aqi_lag_17520h }}</td>
+          <td>{{ city.aqi_roll_mean_24h }}</td>
+          <td>{{ city.aqi_roll_std_24h }}</td>
+          <td>{{ city.aqi_roll_mean_168h }}</td>
+          <td>{{ city.aqi_roll_std_168h }}</td>
+          <td>{{ city.aqi_roll_mean_720h }}</td>
+          <td>{{ city.city_code }}</td>
+          <td class="actions">
+            <button class="btn-edit" (click)="editCity(city)">Edit</button>
+            <button class="btn-delete" (click)="deleteCity(city.city_name)">Delete</button>
+          </td>
+        </tr>
+        <tr *ngIf="cities.length === 0">
+          <td colspan="12" class="empty">No cities found</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

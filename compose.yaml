@@ -1,0 +1,37 @@
+services:
+  # aqi:
+  #   image: aqi-service:v1
+  #   ports:
+  #     - 8000:8000
+  #   environment:
+  #     - ENV_TYPE=local
+  #     - MODEL_PATH=/app/models/xgboost_aqi_model.pkl
+  #     - LOCATIONS_PATH=/app/models/location_mapping.json
+  #   depends_on:
+  #     mongodb:
+  #       condition: service_healthy
+
+  db:
+    image: postgres:16
+    restart: always
+    # set shared memory limit when using docker compose
+    shm_size: 128mb
+    environment:
+      POSTGRES_DB: aqi_db
+      POSTGRES_USER: aqi_user
+      POSTGRES_PASSWORD: password123
+    ports:
+      - 5432:5432
+    volumes:
+      - aqi_postgres_data:/var/lib/postgresql/data
+    
+
+  adminer:
+    image: adminer
+    restart: always
+    ports:
+      - 8080:8080
+
+
+volumes:
+  aqi_postgres_data: {}

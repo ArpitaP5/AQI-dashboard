@@ -1,0 +1,26 @@
+{
+    "Good": {"color": "#00e400", "value_of_index": {
+        "min": 0,
+        "max": 50
+    }},
+    "Moderate": {"color": "#ffff00", "value_of_index": {
+        "min": 51,
+        "max": 100
+    }},
+    "Unhealthy for Sensitive Groups": {"color": "#ff7e00", "value_of_index": {
+        "min": 101,
+        "max": 150
+    }},
+    "Unhealthy": {"color": "#ff0000", "value_of_index": {
+        "min": 151,
+        "max": 200
+    }},
+    "Very Unhealthy": {"color": "#8f3f97", "value_of_index": {
+        "min": 201,
+        "max": 300
+    }},
+    "Hazardous": {"color": "#7e0023", "value_of_index": {
+        "min": 301,
+        "max": 500
+    }}
+}

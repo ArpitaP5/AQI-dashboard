@@ -1,0 +1,15 @@
+<div class="row">
+    <div class="container justify-content-center align-items-center d-flex my-4">
+        <div class="circle-indicator-wrapper position-relative">
+            <div class="circle-indicator animate__animated animate__fadeIn" [ngStyle]="{ 'background-color': aqiColor }"></div>
+            <div class="circle-white position-absolute d-flex flex-column justify-content-center align-items-center">
+                <div class="text-center">
+                    <h3>{{ aqiCategory }}</h3>
+                </div>
+                <div class="text-center">
+                    {{ prediction ? (prediction?.predictions[0] | number:'1.0-4') : 'No Results yet!' }}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

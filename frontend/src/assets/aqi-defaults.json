@@ -1,0 +1,79 @@
+{
+  "Delhi": {
+    "aqi_lag_24h": 320,
+    "aqi_lag_168h": 310,
+    "aqi_lag_8760h": 280,
+    "aqi_lag_17520h": 260,
+    "aqi_roll_mean_24h": 315,
+    "aqi_roll_std_24h": 18,
+    "aqi_roll_mean_168h": 300,
+    "aqi_roll_std_168h": 15,
+    "aqi_roll_mean_720h": 270
+  },
+  "Mumbai": {
+    "aqi_lag_24h": 70,
+    "aqi_lag_168h": 68,
+    "aqi_lag_8760h": 65,
+    "aqi_lag_17520h": 63,
+    "aqi_roll_mean_24h": 69,
+    "aqi_roll_std_24h": 4,
+    "aqi_roll_mean_168h": 67,
+    "aqi_roll_std_168h": 3.5,
+    "aqi_roll_mean_720h": 66
+  },
+  "Bengaluru": {
+    "aqi_lag_24h": 60,
+    "aqi_lag_168h": 58,
+    "aqi_lag_8760h": 55,
+    "aqi_lag_17520h": 53,
+    "aqi_roll_mean_24h": 59,
+    "aqi_roll_std_24h": 3,
+    "aqi_roll_mean_168h": 57,
+    "aqi_roll_std_168h": 2.5,
+    "aqi_roll_mean_720h": 56
+  },
+  "Kolkata": {
+    "aqi_lag_24h": 120,
+    "aqi_lag_168h": 115,
+    "aqi_lag_8760h": 110,
+    "aqi_lag_17520h": 105,
+    "aqi_roll_mean_24h": 118,
+    "aqi_roll_std_24h": 7,
+    "aqi_roll_mean_168h": 113,
+    "aqi_roll_std_168h": 6,
+    "aqi_roll_mean_720h": 111
+  },
+  "Chennai": {
+    "aqi_lag_24h": 70,
+    "aqi_lag_168h": 68,
+    "aqi_lag_8760h": 65,
+    "aqi_lag_17520h": 63,
+    "aqi_roll_mean_24h": 69,
+    "aqi_roll_std_24h": 4,
+    "aqi_roll_mean_168h": 67,
+    "aqi_roll_std_168h": 3.5,
+    "aqi_roll_mean_720h": 66
+  },
+  "Belgaum": {
+    "aqi_lag_24h": 55,
+    "aqi_lag_168h": 53,
+    "aqi_lag_8760h": 50,
+    "aqi_lag_17520h": 48,
+    "aqi_roll_mean_24h": 54,
+    "aqi_roll_std_24h": 2.5,
+    "aqi_roll_mean_168h": 52,
+    "aqi_roll_std_168h": 2,
+    "aqi_roll_mean_720h": 51
+  },
+  "Hyderabad": {
+    "aqi_lag_24h": 85,
+    "aqi_lag_168h": 82,
+    "aqi_lag_8760h": 78,
+    "aqi_lag_17520h": 75,
+    "aqi_roll_mean_24h": 84,
+    "aqi_roll_std_24h": 4,
+    "aqi_roll_mean_168h": 81,
+    "aqi_roll_std_168h": 3.5,
+    "aqi_roll_mean_720h": 80
+  }
+}

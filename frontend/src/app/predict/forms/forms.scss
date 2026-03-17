@@ -1,0 +1,20 @@
+
+.bg-form-gradient {
+	background: linear-gradient(135deg, #FFE52A 0%, #F79A19 50%, #FFB76C 100%);
+}
+
+.aqi-input-form{
+	border: #333 solid 2px;
+	border-radius: 5px;
+	padding: 20px;
+	background-color: #fff;
+	box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+	// transparent background to show gradient of parent
+	background-color: rgba(255, 255, 255, 0.55);
+	.form-group{
+		label{
+			font-weight: 900;
+			color: #333;
+		}
+	}
+}

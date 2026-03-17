@@ -1,0 +1,13 @@
+
+.ipynb_checkpoints/
+*.pyc
+*.pyo
+*.pyd
+*.db
+*.sqlite3
+*.log
+.env
+venv/
+.envrc
+.idea/
+.vscode/
